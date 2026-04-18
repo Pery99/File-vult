@@ -1,0 +1,111 @@
+🧾 PROMPT START
+
+Build a fully offline encrypted file vault desktop application using C++ and Qt.
+
+🎯 Core Requirements
+
+The application must:
+
+Work completely offline (no internet access required)
+Provide strong, real encryption (not just hiding files)
+Securely store and manage user files inside encrypted vaults
+🧱 Tech Stack
+Language: C++
+UI Framework: Qt
+Cryptography Library: libsodium or OpenSSL
+Platform: Windows (initially)
+🔐 Security Model
+Encryption
+Use AES-256-GCM (or equivalent authenticated encryption)
+Each vault must have a unique encryption key
+Password Handling
+User sets a master password
+DO NOT store the password directly
+Use a Key Derivation Function:
+Argon2 (preferred) or PBKDF2
+Store only:
+salt
+derived hash (for verification)
+Key Derivation Flow
+User enters password
+Derive key using Argon2 + salt
+Use derived key to encrypt/decrypt vault
+🔑 Recovery System (IMPORTANT)
+
+Instead of insecure “password reset”, implement:
+
+Security Question (Safe Version)
+
+When creating a vault:
+
+User sets:
+a security question
+an answer
+Handling:
+Hash the answer using Argon2 (store hash only)
+Derive a secondary recovery key from the answer
+Store:
+Vault key encrypted twice:
+With password-derived key
+With recovery-key (from answer)
+Recovery Flow:
+
+If user forgets password:
+
+Enter correct security answer
+Derive recovery key
+Decrypt vault key
+Allow user to set new password
+📁 Vault System
+
+Each vault should:
+
+Be a single file (e.g. .vault)
+Contain:
+encrypted file data
+metadata (encrypted)
+salts and config
+📂 Features
+Core Features
+Create vault
+Lock / Unlock vault
+Add files to vault
+Remove files
+View file list
+Extract files
+Security Features
+Auto-lock after inactivity
+Clear sensitive data from memory after use
+Prevent plaintext files from remaining on disk
+File Handling
+Support drag & drop
+Encrypt files before storing
+Decrypt only when needed
+🧠 Memory Safety
+Zero out sensitive buffers after use
+Avoid storing decrypted data longer than necessary
+🖥️ UI (Qt)
+Screens:
+Vault List Screen
+Create Vault Screen
+Unlock Vault Screen
+Vault Explorer (file list inside vault)
+⚠️ Constraints
+No internet features
+No cloud sync
+No telemetry
+Fully local and private
+🚀 Optional Advanced Features
+Hidden vault mode (decoy vault)
+Failed attempt limiter
+Secure backup export
+File preview (safe sandbox)
+🧪 Testing Requirements
+Ensure files cannot be opened without correct password or recovery answer
+Ensure vault remains secure after app crash
+Ensure no decrypted leftovers remain on disk
+🎯 Goal
+
+Build a secure, offline, production-quality encrypted vault application that protects user data even if the vault file is stolen.
+
+🧾 PROMPT END

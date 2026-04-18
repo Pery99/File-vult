@@ -1,0 +1,35 @@
+# Build outputs
+/build/
+/build-*/
+/build-ninja/
+/build-release/
+
+# Distribution artifacts
+/dist/
+
+# CMake / Ninja intermediates
+/CMakeCache.txt
+/CMakeFiles/
+/cmake_install.cmake
+/compile_commands.json
+/build.ninja
+/.ninja_deps
+/.ninja_log
+
+# IDE/editor
+/.vs/
+/.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Logs and local machine artifacts
+*.log
+*.tmp
+*.temp
+aqtinstall.log
+
+# OS files
+.DS_Store
+Thumbs.db

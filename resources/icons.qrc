@@ -1,0 +1,20 @@
+<RCC>
+  <qresource prefix="/icons">
+    <file>icons/folder.svg</file>
+    <file>icons/file.svg</file>
+    <file>icons/folder_open.svg</file>
+    <file>icons/back.svg</file>
+    <file>icons/restore.svg</file>
+    <file>icons/search.svg</file>
+    <file>icons/open.svg</file>
+    <file>icons/delete.svg</file>
+    <file>icons/extract.svg</file>
+    <file>icons/lock.svg</file>
+    <file>icons/open_vault.svg</file>
+    <file>icons/add_file_light.svg</file>
+    <file>icons/add_folder_light.svg</file>
+    <file>icons/add_vault_light.svg</file>
+    <file>icons/open_vault_light.svg</file>
+    <file>icons/restore_light.svg</file>
+  </qresource>
+</RCC>
